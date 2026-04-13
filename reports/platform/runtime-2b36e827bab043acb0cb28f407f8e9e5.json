@@ -1,0 +1,48 @@
+{
+  "run_id": "2b36e827bab043acb0cb28f407f8e9e5",
+  "created_at": "2026-03-20T06:06:04.101004+00:00",
+  "team": "platform",
+  "component": "runtime",
+  "timeout_seconds": 10,
+  "requested_provider": "auto",
+  "resolved_provider": "fallback",
+  "analysis_model": null,
+  "used_llm": false,
+  "summary": "1 of 3 commands failed: process_snapshot.",
+  "report_markdown": "# Healbit Findings: platform / runtime\n\n- Run ID: `2b36e827bab043acb0cb28f407f8e9e5`\n- Created At: `2026-03-20T06:06:04.101004+00:00`\n- Provider: `fallback`\n- Summary: 1 of 3 commands failed: process_snapshot.\n\n## Findings\n\n### process_snapshot\n\n- Description: Capture a short process list to inspect active workloads\n- Command: `set -o pipefail; ps aux | head -n 8`\n- Status: `failed`\n- Exit Code: `141`\n- Guidance: Point out any unusually heavy or unexpected processes, and note that this is only a partial snapshot.\n\nObservations:\nCommand failed and should be investigated.\n\nStdout excerpt:\n```text\nUSER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\nprateikharwalker 56701  24.6  0.1 411870944  27856 s013  Rs+  11:05PM   0:09.34 /opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python /Users/prateikharwalker/PycharmProjects/healbit/.venv/bin/uvicorn api.main:app --reload --host 127.0.0.1 --port 8001\n_windowserver      157  14.0  0.5 414982320 127856   ??  Ss   22Feb26 1030:49.18 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\nprateikharwalker   461   9.1  2.0 512484448 498336   ??  S    22Feb26 153:05.25 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\nprateikharwalker   563   4.5  0.5 462601808 125104   ??  S    22Feb26 340:02.51 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/145.0.7632.109/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper --type=gpu-process --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=1752395122,r,32826379326316\n```\n\n### working_directory\n\n- Description: Confirm the current workspace path used by Healbit\n- Command: `pwd`\n- Status: `succeeded`\n- Exit Code: `0`\n- Guidance: Verify that the execution path matches the expected Healbit workspace.\n\nObservations:\nCommand succeeded.\n\nStdout excerpt:\n```text\n/Users/prateikharwalker/PycharmProjects/healbit\n```\n\n### python_runtime\n\n- Description: Capture the Python runtime version used by the project\n- Command: `python --version`\n- Status: `succeeded`\n- Exit Code: `0`\n- Guidance: Confirm the Python version and flag version mismatches or missing runtime issues.\n\nObservations:\nCommand succeeded.\n\nStdout excerpt:\n```text\nPython 3.11.14\n```\n\n## Next Steps\n\n- Review any failed commands first.\n",
+  "commands": [
+    {
+      "id": "process_snapshot",
+      "description": "Capture a short process list to inspect active workloads",
+      "command": "set -o pipefail; ps aux | head -n 8",
+      "guidance": "Point out any unusually heavy or unexpected processes, and note that this is only a partial snapshot.",
+      "exit_code": 141,
+      "stdout": "USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\nprateikharwalker 56701  24.6  0.1 411870944  27856 s013  Rs+  11:05PM   0:09.34 /opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python /Users/prateikharwalker/PycharmProjects/healbit/.venv/bin/uvicorn api.main:app --reload --host 127.0.0.1 --port 8001\n_windowserver      157  14.0  0.5 414982320 127856   ??  Ss   22Feb26 1030:49.18 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\nprateikharwalker   461   9.1  2.0 512484448 498336   ??  S    22Feb26 153:05.25 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\nprateikharwalker   563   4.5  0.5 462601808 125104   ??  S    22Feb26 340:02.51 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/145.0.7632.109/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper --type=gpu-process --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=1752395122,r,3282637932631641540,14209324197964530842,262144 --field-trial-handle=1718379636,r,5825636792636023214,11001767133412360060,262144 --variations-seed-version=20260221-030023.288000-production --trace-process-track-uuid=3190708988185955192 --seatbelt-client=25\nprateikharwalker  8201   3.7  9.5 427277600 2400240   ??  S    27Feb26 667:10.05 /Applications/PyCharm.app/Contents/MacOS/pycharm\nprateikharwalker   818   2.5  0.1 36999244  32412   ??  S    22Feb26 442:27.05 /Users/prateikharwalker/Library/Application Support/zoom.us/Plugins/Frameworks/ZoomClips.app/Contents/MacOS/ZoomClips --runasps=TRUE --parentbundlename=zoom.us --action=preload --ClipsRecordingType=Unknown\nprateikharwalker   509   1.6  0.3 41742016  75448   ??  S    22Feb26 380:18.92 /Applications/zoom.us.app/Contents/MacOS/zoom.us\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "failed"
+    },
+    {
+      "id": "working_directory",
+      "description": "Confirm the current workspace path used by Healbit",
+      "command": "pwd",
+      "guidance": "Verify that the execution path matches the expected Healbit workspace.",
+      "exit_code": 0,
+      "stdout": "/Users/prateikharwalker/PycharmProjects/healbit\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    },
+    {
+      "id": "python_runtime",
+      "description": "Capture the Python runtime version used by the project",
+      "command": "python --version",
+      "guidance": "Confirm the Python version and flag version mismatches or missing runtime issues.",
+      "exit_code": 0,
+      "stdout": "Python 3.11.14\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    }
+  ]
+}

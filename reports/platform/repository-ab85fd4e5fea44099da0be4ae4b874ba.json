@@ -1,0 +1,36 @@
+{
+  "run_id": "ab85fd4e5fea44099da0be4ae4b874ba",
+  "created_at": "2026-03-12T04:13:33.772457+00:00",
+  "team": "platform",
+  "component": "repository",
+  "timeout_seconds": 10,
+  "requested_provider": "auto",
+  "resolved_provider": "fallback",
+  "analysis_model": null,
+  "used_llm": false,
+  "summary": "All 2 commands completed successfully.",
+  "commands": [
+    {
+      "id": "repository_snapshot",
+      "description": "Show the current repository structure for triage",
+      "command": "find . -maxdepth 2 -type f | sort | head -n 20",
+      "guidance": "Look for missing app folders, empty scaffolding, or unusual project layout gaps.",
+      "exit_code": 0,
+      "stdout": "./.gitignore\n./.idea/.gitignore\n./.idea/healbit.iml\n./.idea/misc.xml\n./.idea/modules.xml\n./.idea/workspace.xml\n./.pytest_cache/.gitignore\n./.pytest_cache/CACHEDIR.TAG\n./.pytest_cache/README.md\n./.venv/.gitignore\n./.venv/CACHEDIR.TAG\n./.venv/pyvenv.cfg\n./README.md\n./agent/__init__.py\n./agent/analyzers.py\n./agent/config.py\n./agent/config_registry.py\n./agent/graph.py\n./agent/logging_utils.py\n./agent/models.py\n",
+      "stderr": "",
+      "analysis": "Command succeeded. Guidance: Look for missing app folders, empty scaffolding, or unusual project layout gaps. Stdout excerpt: ./.gitignore\n./.idea/.gitignore\n./.idea/healbit.iml\n./.idea/misc.xml\n./.idea/modules.xml\n./.idea/workspace.xml\n./.pytest_cache/.gitignore\n./.pytest_cache/CACHEDIR.TAG\n./.pytest_cache/README.md\n./.venv/.gitignore\n./.venv/CACHEDIR.TAG\n./.venv/pyvenv.cfg\n./README.md\n./agent/__init__.py\n./agent/analyzers.py\n./agent/config.py\n./agent/config_registry.py\n./agent/graph.py\n./agent/logging_utils.py\n./agent/models.py Stderr excerpt: No stderr captured.",
+      "status": "succeeded"
+    },
+    {
+      "id": "top_level_listing",
+      "description": "Capture the top-level directory listing",
+      "command": "ls -la",
+      "guidance": "Summarize top-level structure and call out unexpected files or directories.",
+      "exit_code": 0,
+      "stdout": "total 24\ndrwxr-xr-x@ 17 prateikharwalker  staff   544 Mar 11 19:59 .\ndrwxr-xr-x@ 12 prateikharwalker  staff   384 Mar 11 14:11 ..\n-rw-r--r--@  1 prateikharwalker  staff    60 Mar 11 19:56 .gitignore\ndrwxr-xr-x@  8 prateikharwalker  staff   256 Mar 11 19:50 .idea\ndrwxr-xr-x@  6 prateikharwalker  staff   192 Mar 11 19:59 .pytest_cache\ndrwxr-xr-x@  7 prateikharwalker  staff   224 Mar 11 14:11 .venv\n-rw-r--r--@  1 prateikharwalker  staff  3480 Mar 11 21:05 README.md\ndrwxr-xr-x@ 11 prateikharwalker  staff   352 Mar 11 20:25 agent\ndrwxr-xr-x@  5 prateikharwalker  staff   160 Mar 11 19:56 api\ndrwxr-xr-x@  7 prateikharwalker  staff   224 Mar 11 20:25 config\ndrwxr-xr-x@  7 prateikharwalker  staff   224 Mar 11 19:59 healbit.egg-info\n-rw-r--r--@  1 prateikharwalker  staff   659 Mar 11 19:59 pyproject.toml\ndrwxr-xr-x@  3 prateikharwalker  staff    96 Mar 11 21:03 reports\ndrwxr-xr-x@  4 prateikharwalker  staff   128 Mar 11 19:56 tests\ndrwxr-xr-x@  6 prateikharwalker  staff   192 Mar 11 21:03 triage-logs\ndrwxr-xr-x@  3 prateikharwalker  staff    96 Mar 11 20:26 ui\ndrwxr-xr-x@  2 prateikharwalker  staff    64 Mar 11 19:43 workflows\n",
+      "stderr": "",
+      "analysis": "Command succeeded. Guidance: Summarize top-level structure and call out unexpected files or directories. Stdout excerpt: total 24\ndrwxr-xr-x@ 17 prateikharwalker  staff   544 Mar 11 19:59 .\ndrwxr-xr-x@ 12 prateikharwalker  staff   384 Mar 11 14:11 ..\n-rw-r--r--@  1 prateikharwalker  staff    60 Mar 11 19:56 .gitignore\ndrwxr-xr-x@  8 prateikharwalker  staff   256 Mar 11 19:50 .idea\ndrwxr-xr-x@  6 prateikharwalker  staff   192 Mar 11 19:59 .pytest_cache\ndrwxr-xr-x@  7 prateikharwalker  staff   224 Mar 11 14:11 .venv\n-rw-r--r--@  1 prateikharwalker  staff  3480 Mar 11 21:05 README.md\ndrwxr-xr-x@ 11 prateikharwalker   Stderr excerpt: No stderr captured.",
+      "status": "succeeded"
+    }
+  ]
+}

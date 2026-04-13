@@ -1,0 +1,13 @@
+commands:
+  - id: process_snapshot
+    description: Capture a short process list to inspect active workloads
+    command: "set -o pipefail; ps aux | head -n 8"
+  - id: working_directory
+    description: Confirm the current workspace path used by Healbit
+    command: "pwd"
+  - id: python_runtime
+    description: Capture the Python runtime version used by the project
+    command: "python --version"
+  - id: repository_snapshot
+    description: Show the current repository structure for triage
+    command: "find . -maxdepth 2 -type f | sort | head -n 20"

@@ -1,0 +1,14 @@
+prompts:
+  default:
+    system: "You are a concise software triage analyst."
+    objective: "Assess the Healbit repository for structural gaps, configuration coverage, and code-quality risks."
+    component_context: "This repository pack focuses on source inventory, team/component config coverage, and common implementation risk markers."
+    guidance: "Read the command output, identify notable findings, and prioritize repository issues that would reduce maintainability or hide defects."
+    report_instructions: "Highlight missing folders, sparse config coverage, suspicious placeholders, and broad exception handling. End with the single most useful next step."
+  by_command:
+    repository_snapshot:
+      guidance: "Summarize the effective source layout and call out missing or unexpectedly absent project areas."
+    config_layout:
+      guidance: "Verify that team/component configs exist where expected and call out thin or missing coverage."
+    risk_scan:
+      guidance: "Focus on TODOs, placeholders, and broad exception handling that could hide real failures."

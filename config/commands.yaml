@@ -1,0 +1,7 @@
+commands:
+  - id: python_runtime
+    description: Capture the Python runtime version used by the project
+    command: "python --version"
+  - id: repository_snapshot
+    description: Show the current repository structure for triage
+    command: "find . -maxdepth 2 -type f | sort"

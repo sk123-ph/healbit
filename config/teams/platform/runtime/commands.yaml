@@ -1,0 +1,13 @@
+commands:
+  - id: test_health
+    description: Run the project test suite to surface failing behavior and regressions
+    command: "pytest -q"
+  - id: dependency_integrity
+    description: Check installed Python packages for dependency conflicts
+    command: "python -m pip check"
+  - id: python_runtime
+    description: Capture Python version and key runtime package versions used by Healbit
+    command: "python --version && python -m pip show fastapi langgraph langchain-openai pydantic uvicorn | sed -n '1,120p'"
+  - id: api_surface
+    description: Inspect the FastAPI route table exposed by the application
+    command: "python -c \"from api.main import app; import json; print(json.dumps(sorted([(route.path, sorted(route.methods)) for route in app.routes if getattr(route, 'methods', None)]), indent=2))\""

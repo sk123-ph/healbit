@@ -1,0 +1,48 @@
+{
+  "run_id": "3ccb9b1fffa641d5a9942d1667ba2730",
+  "created_at": "2026-04-13T20:22:01.197339+00:00",
+  "team": "platform",
+  "component": "repository",
+  "timeout_seconds": 10,
+  "requested_provider": "auto",
+  "resolved_provider": "fallback",
+  "analysis_model": null,
+  "used_llm": false,
+  "summary": "All 3 commands completed successfully.",
+  "report_markdown": "# Healbit Findings: platform / repository\n\n## Summary\n\n- All 3 commands completed successfully.\n- Run ID: `3ccb9b1fffa641d5a9942d1667ba2730`\n- Created At: `2026-04-13T20:22:01.197339+00:00`\n- Provider: `fallback`\n- Objective: Assess the Healbit repository for structural gaps, configuration coverage, and code-quality risks.\n- Component Context: This repository pack focuses on source inventory, team/component config coverage, and common implementation risk markers.\n\n## Critical Issues\n\n- No critical issues found.\n\n## Details\n\n### repository_snapshot\n\n- Description: Inventory the main source, config, and test files that shape Healbit behavior\n- Command: `rg --files agent api config tests | sort`\n- Status: `succeeded`\n- Exit Code: `0`\n- Guidance: Summarize the effective source layout and call out missing or unexpectedly absent project areas.\n\nObservations:\nCommand succeeded.\n\nStdout excerpt:\n```text\nagent/__init__.py\nagent/__pycache__/__init__.cpython-311.pyc\nagent/__pycache__/analyzers.cpython-311.pyc\nagent/__pycache__/config.cpython-311.pyc\nagent/__pycache__/config_registry.cpython-311.pyc\nagent/__pycache__/graph.cpython-311.pyc\nagent/__pycache__/logging_utils.cpython-311.pyc\nagent/__pycache__/models.cpython-311.pyc\nagent/__pycache__/reporting.cpython-311.pyc\nagent/analyzers.py\nagent/config.py\nagent/config_registry.py\nagent/graph.py\nagent/logging_utils.py\nagent/models.py\nagent/reporting.py\napi/__init__.py\napi/__pycache__/__init__.cpython-311.pyc\napi/__pycache__/main.cpython-311.pyc\napi/main.py\nconfig/commands.yaml\nconfig/demo_commands.yaml\nconfig/demo_prompts.yaml\nconfig/prompts.yaml\nconfig/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\ntests/__pycache__/test_e2e.cpython-311-pytest-9.0.2.pyc\ntests/__pycache__/test_e2e.cpython-311.pyc\ntests/test_e2e.py\n```\n\n### config_layout\n\n- Description: Inspect team and component configuration files used by Healbit runs\n- Command: `find config/teams -maxdepth 3 -type f | sort`\n- Status: `succeeded`\n- Exit Code: `0`\n- Guidance: Verify that team/component configs exist where expected and call out thin or missing coverage.\n\nObservations:\nCommand succeeded.\n\nStdout excerpt:\n```text\nconfig/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\n```\n\n### risk_scan\n\n- Description: Scan the codebase for TODOs, broad exception handlers, and placeholder markers\n- Command: `rg -n \"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\" agent api tests config || printf 'No obvious risk markers found.\\n'`\n- Status: `succeeded`\n- Exit Code: `0`\n- Guidance: Focus on TODOs, placeholders, and broad exception handling that could hide real failures.\n\nObservations:\nCommand succeeded.\n\nStdout excerpt:\n```text\napi/main.py:48:    except Exception as exc:\nconfig/teams/platform/repository/prompts.yaml:14:      guidance: \"Focus on TODOs, placeholders, and broad exception handling that could hide real failures.\"\nconfig/teams/platform/repository/commands.yaml:9:    description: Scan the codebase for TODOs, broad exception handlers, and placeholder markers\nconfig/teams/platform/repository/commands.yaml:10:    command: \"rg -n \\\"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\\\" agent api tests config || printf 'No obvious risk markers found.\\\\n'\"\nagent/analyzers.py:12:except Exception:  # pragma: no cover - dependency can be absent at runtime\n```\n\n## Next Step\n\n- Use the details section to identify the highest-value hardening or cleanup task for this component.\n",
+  "commands": [
+    {
+      "id": "repository_snapshot",
+      "description": "Inventory the main source, config, and test files that shape Healbit behavior",
+      "command": "rg --files agent api config tests | sort",
+      "guidance": "Summarize the effective source layout and call out missing or unexpectedly absent project areas.",
+      "exit_code": 0,
+      "stdout": "agent/__init__.py\nagent/__pycache__/__init__.cpython-311.pyc\nagent/__pycache__/analyzers.cpython-311.pyc\nagent/__pycache__/config.cpython-311.pyc\nagent/__pycache__/config_registry.cpython-311.pyc\nagent/__pycache__/graph.cpython-311.pyc\nagent/__pycache__/logging_utils.cpython-311.pyc\nagent/__pycache__/models.cpython-311.pyc\nagent/__pycache__/reporting.cpython-311.pyc\nagent/analyzers.py\nagent/config.py\nagent/config_registry.py\nagent/graph.py\nagent/logging_utils.py\nagent/models.py\nagent/reporting.py\napi/__init__.py\napi/__pycache__/__init__.cpython-311.pyc\napi/__pycache__/main.cpython-311.pyc\napi/main.py\nconfig/commands.yaml\nconfig/demo_commands.yaml\nconfig/demo_prompts.yaml\nconfig/prompts.yaml\nconfig/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\ntests/__pycache__/test_e2e.cpython-311-pytest-9.0.2.pyc\ntests/__pycache__/test_e2e.cpython-311.pyc\ntests/test_e2e.py\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    },
+    {
+      "id": "config_layout",
+      "description": "Inspect team and component configuration files used by Healbit runs",
+      "command": "find config/teams -maxdepth 3 -type f | sort",
+      "guidance": "Verify that team/component configs exist where expected and call out thin or missing coverage.",
+      "exit_code": 0,
+      "stdout": "config/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    },
+    {
+      "id": "risk_scan",
+      "description": "Scan the codebase for TODOs, broad exception handlers, and placeholder markers",
+      "command": "rg -n \"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\" agent api tests config || printf 'No obvious risk markers found.\\n'",
+      "guidance": "Focus on TODOs, placeholders, and broad exception handling that could hide real failures.",
+      "exit_code": 0,
+      "stdout": "api/main.py:48:    except Exception as exc:\nconfig/teams/platform/repository/prompts.yaml:14:      guidance: \"Focus on TODOs, placeholders, and broad exception handling that could hide real failures.\"\nconfig/teams/platform/repository/commands.yaml:9:    description: Scan the codebase for TODOs, broad exception handlers, and placeholder markers\nconfig/teams/platform/repository/commands.yaml:10:    command: \"rg -n \\\"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\\\" agent api tests config || printf 'No obvious risk markers found.\\\\n'\"\nagent/analyzers.py:12:except Exception:  # pragma: no cover - dependency can be absent at runtime\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    }
+  ]
+}

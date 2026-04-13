@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healbit</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --sidebar: #17324d;
+      --sidebar-muted: rgba(255, 255, 255, 0.72);
+      --card: rgba(255, 251, 245, 0.92);
+      --ink: #162033;
+      --muted: #617187;
+      --line: rgba(22, 32, 51, 0.12);
+      --accent: #d66853;
+      --accent-2: #2d7d7a;
+      --shadow: 0 28px 80px rgba(17, 29, 48, 0.14);
+      --workspace-bg: #eef3f8;
+      --workspace-panel: #ffffff;
+      --workspace-panel-2: #f7f9fc;
+      --workspace-ink: #15253a;
+      --workspace-muted: #5f7086;
+      --workspace-line: #d7e0eb;
+      --workspace-line-strong: #c5d0dd;
+      --workspace-accent: #245c8f;
+      --workspace-accent-soft: #e8f0f8;
+      --workspace-shadow: 0 20px 45px rgba(20, 37, 58, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(214, 104, 83, 0.18), transparent 30%),
+        linear-gradient(135deg, #f6f1e7 0%, #ebe0cb 100%);
+      min-height: 100vh;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    .sidebar {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 20%),
+        linear-gradient(180deg, #18324f 0%, #10263d 100%);
+      color: white;
+      padding: 28px 22px;
+      display: grid;
+      align-content: start;
+      gap: 18px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: grid;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #ffb7a8;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 0.95;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--sidebar-muted);
+      line-height: 1.5;
+    }
+
+    .sidebar-section {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    select, input, button {
+      font: inherit;
+    }
+
+    select, input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+
+    select option {
+      color: black;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--accent), #ee9a7e);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(214, 104, 83, 0.28);
+    }
+
+    button.secondary {
+      background: linear-gradient(135deg, var(--accent-2), #244d5e);
+      box-shadow: 0 12px 30px rgba(36, 77, 94, 0.22);
+    }
+
+    .hint {
+      color: var(--sidebar-muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .content {
+      padding: 22px 22px 30px;
+      display: grid;
+      gap: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0)),
+        var(--workspace-bg);
+      color: var(--workspace-ink);
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    .workspace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 22px;
+      border: 1px solid var(--workspace-line);
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(247, 249, 252, 0.96));
+      box-shadow: var(--workspace-shadow);
+    }
+
+    .workspace-title {
+      display: grid;
+      gap: 6px;
+    }
+
+    .workspace-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--workspace-accent);
+      font-weight: 700;
+    }
+
+    .workspace-title h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--workspace-ink);
+    }
+
+    .workspace-title p {
+      margin: 0;
+      color: var(--workspace-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 720px;
+    }
+
+    .workspace-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .workspace-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--workspace-line);
+      background: var(--workspace-panel);
+      color: var(--workspace-ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .workspace-chip strong {
+      color: var(--workspace-muted);
+      font-weight: 600;
+    }
+
+    .workspace-shell {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--workspace-panel);
+      border: 1px solid var(--workspace-line);
+      border-radius: 18px;
+      box-shadow: var(--workspace-shadow);
+      padding: 20px 22px;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--workspace-ink);
+    }
+
+    .panel p {
+      margin-top: 0;
+      color: var(--workspace-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px;
+      border: 1px solid var(--workspace-line);
+      border-radius: 16px;
+      background: var(--workspace-panel);
+      box-shadow: var(--workspace-shadow);
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--workspace-muted);
+      box-shadow: none;
+      padding: 0 16px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tab.active {
+      background: var(--workspace-accent-soft);
+      color: var(--workspace-accent);
+      border-color: rgba(36, 92, 143, 0.16);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: grid;
+      gap: 18px;
+    }
+
+    .tab-panel {
+      background: var(--workspace-panel);
+      border: 1px solid var(--workspace-line);
+      border-radius: 18px;
+      box-shadow: var(--workspace-shadow);
+      padding: 20px 22px;
+    }
+
+    .tab-panel h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--workspace-ink);
+    }
+
+    .tab-panel > p {
+      margin: 0 0 16px;
+      color: var(--workspace-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .result, .report {
+      border: 1px solid var(--workspace-line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, var(--workspace-panel), var(--workspace-panel-2));
+    }
+
+    .result h4, .report h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: var(--workspace-ink);
+    }
+
+    .meta {
+      color: var(--workspace-muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #e7f4ee;
+      color: #1c6a4b;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .status.failed {
+      background: #fae9e6;
+      color: #9b4333;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace-note {
+      display: grid;
+      gap: 8px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--workspace-line);
+      background: linear-gradient(180deg, #f9fbfd, #f1f5f9);
+      box-shadow: var(--workspace-shadow);
+    }
+
+    .workspace-note h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--workspace-ink);
+    }
+
+    .workspace-note p {
+      margin: 0;
+      color: var(--workspace-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .selection-banner {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--workspace-line);
+      border-radius: 12px;
+      background: var(--workspace-panel-2);
+      color: var(--workspace-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .summary-card {
+      padding: 18px 20px;
+      border: 1px solid var(--workspace-line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff, #f7f9fc);
+    }
+
+    .summary-card h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--workspace-accent);
+    }
+
+    .summary-copy {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--workspace-ink);
+    }
+
+    .raw-output {
+      margin-top: 18px;
+      border: 1px solid var(--workspace-line);
+      border-radius: 14px;
+      background: var(--workspace-panel-2);
+      overflow: hidden;
+    }
+
+    .raw-output summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--workspace-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .raw-output summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .raw-output summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--workspace-accent);
+    }
+
+    .raw-output[open] summary::after {
+      content: "-";
+    }
+
+    .raw-output-body {
+      padding: 0 18px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .command-output {
+      border: 1px solid var(--workspace-line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--workspace-panel);
+    }
+
+    .command-output-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .command-output h4 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--workspace-ink);
+    }
+
+    .command-output-meta {
+      margin: 4px 0 0;
+      color: var(--workspace-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .output-block-label {
+      margin: 10px 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--workspace-muted);
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .markdown {
+      line-height: 1.65;
+      color: var(--workspace-ink);
+    }
+
+    .markdown h1,
+    .markdown h2,
+    .markdown h3 {
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .markdown h1 {
+      font-size: 24px;
+    }
+
+    .markdown h2 {
+      font-size: 19px;
+      margin-top: 22px;
+    }
+
+    .markdown h3 {
+      font-size: 16px;
+      margin-top: 18px;
+    }
+
+    .markdown p,
+    .markdown ul {
+      margin: 0 0 12px;
+    }
+
+    .markdown ul {
+      padding-left: 20px;
+    }
+
+    .markdown li {
+      margin: 0 0 6px;
+    }
+
+    .markdown a,
+    .report-link {
+      color: var(--workspace-accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(36, 92, 143, 0.2);
+    }
+
+    .report-link {
+      font-weight: 600;
+    }
+
+    .report-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .report-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--workspace-line-strong);
+      background: var(--workspace-panel);
+      color: var(--workspace-accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .report-path {
+      margin-top: 8px;
+      color: var(--workspace-muted);
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .history-entry {
+      border: 1px solid var(--workspace-line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--workspace-panel), var(--workspace-panel-2));
+      overflow: hidden;
+    }
+
+    .history-entry summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .history-entry summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .history-entry summary::after {
+      content: "+";
+      color: var(--workspace-accent);
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+
+    .history-entry[open] summary::after {
+      content: "-";
+    }
+
+    .history-entry-title {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .history-entry-title strong {
+      font-size: 15px;
+      color: var(--workspace-ink);
+    }
+
+    .history-entry-meta {
+      color: var(--workspace-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .history-entry-body {
+      padding: 0 18px 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .report-link:hover,
+    .markdown a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .markdown code {
+      background: #eef3f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .markdown pre {
+      margin-top: 12px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f5f8fb;
+      border: 1px solid var(--workspace-line);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 0;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Menlo, monospace;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace-header,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace-meta {
+        justify-content: flex-start;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="brand">
+        <div class="eyebrow">Healbit</div>
+        <h1>Team Triage</h1>
+        <p>Select a team and component pair, choose the analysis backend, and generate a report.</p>
+      </section>
+
+      <section class="sidebar-section">
+        <label for="team">Team</label>
+        <select id="team"></select>
+        <label for="component">Component</label>
+        <select id="component"></select>
+      </section>
+
+      <section class="sidebar-section">
+        <label for="provider">Provider</label>
+        <select id="provider">
+          <option value="auto">auto</option>
+          <option value="fallback">fallback</option>
+          <option value="openai">openai</option>
+          <option value="codex_cli" selected>codex_cli</option>
+        </select>
+        <label for="model">Model</label>
+        <input id="model" placeholder="Optional model name" />
+      </section>
+
+      <section class="sidebar-section">
+        <label for="timeout">Timeout Seconds</label>
+        <input id="timeout" type="number" min="1" value="300" />
+        <button id="analyzeBtn">Analyze</button>
+      </section>
+
+      <div class="hint">
+        Running analysis writes a JSON report to <code>reports/&lt;team&gt;/</code> and a detailed run log to <code>triage-logs/</code>.
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="workspace-shell">
+        <div class="tabs">
+          <button class="tab active" id="currentTabBtn" type="button">Current Report</button>
+          <button class="tab" id="historyTabBtn" type="button">History</button>
+          <button class="tab" id="aboutTabBtn" type="button">About</button>
+        </div>
+
+        <section class="view active" id="currentView">
+          <article class="tab-panel">
+            <h3>Current Report</h3>
+            <p class="selection-banner" id="selectionText">No run yet.</p>
+            <div class="summary-card">
+              <h4>Report</h4>
+              <div class="markdown" id="summaryOutput">Run an analysis to see the latest report here.</div>
+            </div>
+            <details class="raw-output" id="rawOutputSection">
+              <summary>Raw Output</summary>
+              <div class="raw-output-body" id="rawOutput">
+                <article class="command-output">Raw command output will appear here after a run.</article>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section class="view" id="historyView">
+          <article class="tab-panel">
+            <h3>History</h3>
+            <p>Saved reports and raw logs from previous runs. Expand any entry to inspect the report and the captured command output.</p>
+            <div class="stack" id="reports"></div>
+          </article>
+        </section>
+
+        <section class="view" id="aboutView">
+          <article class="tab-panel">
+            <h3>About Healbit</h3>
+            <div class="about-grid">
+              <article class="report">
+                <h4>Purpose</h4>
+                <div class="meta">Component-level triage workspace</div>
+                <p>Healbit runs configured command packs, analyzes the results, and stores both reports and execution logs for later review.</p>
+              </article>
+              <article class="report">
+                <h4>Outputs</h4>
+                <div class="meta">Summary, markdown report, raw command traces</div>
+                <p>The current report tab shows the latest run summary. Historical markdown reports can be opened from the history tab, while raw command output stays available as an expandable trace.</p>
+              </article>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const teamInput = document.getElementById("team");
+    const componentInput = document.getElementById("component");
+    const providerInput = document.getElementById("provider");
+    const modelInput = document.getElementById("model");
+    const timeoutInput = document.getElementById("timeout");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const currentTabBtn = document.getElementById("currentTabBtn");
+    const historyTabBtn = document.getElementById("historyTabBtn");
+    const aboutTabBtn = document.getElementById("aboutTabBtn");
+    const currentView = document.getElementById("currentView");
+    const historyView = document.getElementById("historyView");
+    const aboutView = document.getElementById("aboutView");
+    const selectionText = document.getElementById("selectionText");
+    const summaryOutput = document.getElementById("summaryOutput");
+    const rawOutputSection = document.getElementById("rawOutputSection");
+    const rawOutput = document.getElementById("rawOutput");
+    const reports = document.getElementById("reports");
+
+    let configIndex = [];
+    let reportIndex = [];
+    let runIndex = [];
+    const reportContentCache = new Map();
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function renderInlineMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+
+    function markdownToHtml(markdown) {
+      const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
+      const blocks = [];
+      let inCodeBlock = false;
+      let codeLines = [];
+      let listItems = [];
+      let paragraphLines = [];
+
+      function flushParagraph() {
+        if (!paragraphLines.length) return;
+        blocks.push(`<p>${renderInlineMarkdown(paragraphLines.join(" "))}</p>`);
+        paragraphLines = [];
+      }
+
+      function flushList() {
+        if (!listItems.length) return;
+        blocks.push(`<ul>${listItems.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</ul>`);
+        listItems = [];
+      }
+
+      function flushCodeBlock() {
+        if (!inCodeBlock) return;
+        blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+        inCodeBlock = false;
+        codeLines = [];
+      }
+
+      for (const line of lines) {
+        if (line.startsWith("```")) {
+          flushParagraph();
+          flushList();
+          if (inCodeBlock) {
+            flushCodeBlock();
+          } else {
+            inCodeBlock = true;
+            codeLines = [];
+          }
+          continue;
+        }
+
+        if (inCodeBlock) {
+          codeLines.push(line);
+          continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushParagraph();
+          flushList();
+          continue;
+        }
+
+        if (trimmed.startsWith("### ")) {
+          flushParagraph();
+          flushList();
+          blocks.push(`<h3>${renderInlineMarkdown(trimmed.slice(4))}</h3>`);
+          continue;
+        }
+
+        if (trimmed.startsWith("## ")) {
+          flushParagraph();
+          flushList();
+          blocks.push(`<h2>${renderInlineMarkdown(trimmed.slice(3))}</h2>`);
+          continue;
+        }
+
+        if (trimmed.startsWith("# ")) {
+          flushParagraph();
+          flushList();
+          blocks.push(`<h1>${renderInlineMarkdown(trimmed.slice(2))}</h1>`);
+          continue;
+        }
+
+        if (trimmed.startsWith("- ")) {
+          flushParagraph();
+          listItems.push(trimmed.slice(2));
+          continue;
+        }
+
+        paragraphLines.push(trimmed);
+      }
+
+      flushParagraph();
+      flushList();
+      flushCodeBlock();
+      return blocks.join("");
+    }
+
+    function setActiveTab(tabName) {
+      currentTabBtn.classList.toggle("active", tabName === "current");
+      historyTabBtn.classList.toggle("active", tabName === "history");
+      aboutTabBtn.classList.toggle("active", tabName === "about");
+      currentView.classList.toggle("active", tabName === "current");
+      historyView.classList.toggle("active", tabName === "history");
+      aboutView.classList.toggle("active", tabName === "about");
+    }
+
+    function renderCommandOutput(command) {
+      const stdout = command.stdout && command.stdout.trim()
+        ? `
+          <div class="output-block-label">Stdout</div>
+          <pre><code>${escapeHtml(command.stdout)}</code></pre>
+        `
+        : "";
+      const stderr = command.stderr && command.stderr.trim()
+        ? `
+          <div class="output-block-label">Stderr</div>
+          <pre><code>${escapeHtml(command.stderr)}</code></pre>
+        `
+        : "";
+
+      return `
+        <article class="command-output">
+          <div class="command-output-header">
+            <div>
+              <h4>${escapeHtml(command.id)}</h4>
+              <div class="command-output-meta">
+                ${escapeHtml(command.description)}<br>
+                ${escapeHtml(command.command)}
+              </div>
+            </div>
+            <span class="status${command.status === "failed" ? " failed" : ""}">${escapeHtml(command.status)}</span>
+          </div>
+          ${stdout || stderr ? `${stdout}${stderr}` : `<div class="command-output-meta">No raw output captured.</div>`}
+        </article>
+      `;
+    }
+
+    function activeTeamRecord() {
+      return configIndex.find((item) => item.team === teamInput.value) || null;
+    }
+
+    function syncComponents() {
+      const teamRecord = activeTeamRecord();
+      const components = teamRecord ? teamRecord.components : [];
+      componentInput.innerHTML = components.map((item) =>
+        `<option value="${escapeHtml(item.name)}">${escapeHtml(item.name)}</option>`
+      ).join("");
+    }
+
+    function syncTimeoutForProvider() {
+      if (providerInput.value === "codex_cli" && Number(timeoutInput.value || "0") < 300) {
+        timeoutInput.value = "300";
+      }
+    }
+
+    function renderRun(run) {
+      selectionText.textContent =
+        `Team ${run.team || "ad_hoc"} • Component ${run.component || "manual"} • Provider ${run.resolved_provider}`;
+      summaryOutput.innerHTML = markdownToHtml(run.report_markdown || run.summary || "No report generated.");
+      rawOutput.innerHTML = (run.commands || []).length
+        ? run.commands.map((command) => renderCommandOutput(command)).join("")
+        : `<article class="command-output">No raw command output captured.</article>`;
+      rawOutputSection.open = false;
+      setActiveTab("current");
+    }
+
+    function renderReports(items) {
+      if (!items.length) {
+        reports.innerHTML = `<article class="report">No reports generated yet.</article>`;
+        return;
+      }
+      reports.innerHTML = items.map((item) => `
+        <details class="history-entry" data-path="${escapeHtml(item.path)}" data-run-id="${escapeHtml(item.run_id || "")}">
+          <summary>
+            <div class="history-entry-title">
+              <strong>${escapeHtml(item.title)}</strong>
+              <div class="history-entry-meta">
+                ${escapeHtml(item.created_at || "Unknown time")} • run ${escapeHtml(item.run_id || "unknown")}
+              </div>
+            </div>
+          </summary>
+          <div class="history-entry-body">
+            <div class="report-actions">
+              <a
+                class="report-action"
+                href="/api/reports/file?path=${encodeURIComponent(item.path)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open File</a>
+            </div>
+            <div class="report-path">${escapeHtml(item.path)}</div>
+            <article class="result">
+              <div class="markdown" data-report-content>Loading report...</div>
+            </article>
+            <details class="raw-output">
+              <summary>Raw Logs</summary>
+              <div class="raw-output-body" data-run-logs>
+                Loading logs...
+              </div>
+            </details>
+          </div>
+        </details>
+      `).join("");
+    }
+
+    async function loadConfigs() {
+      const response = await fetch("/api/configs");
+      const configText = await response.text();
+      const configData = configText ? JSON.parse(configText) : [];
+      configIndex = configData;
+      teamInput.innerHTML = configIndex.map((item) =>
+        `<option value="${escapeHtml(item.team)}">${escapeHtml(item.team)}</option>`
+      ).join("");
+      syncComponents();
+    }
+
+    async function loadReports() {
+      const response = await fetch("/api/reports");
+      const reportText = await response.text();
+      const data = reportText ? JSON.parse(reportText) : [];
+      reportIndex = data;
+      renderReports(data);
+    }
+
+    async function loadRuns() {
+      const response = await fetch("/api/runs");
+      const runText = await response.text();
+      const data = runText ? JSON.parse(runText) : [];
+      runIndex = data;
+      if (runIndex.length) {
+        renderRun(runIndex[0]);
+      }
+      if (reportIndex.length) {
+        renderReports(reportIndex);
+      }
+    }
+
+    async function loadReportContent(path) {
+      if (reportContentCache.has(path)) {
+        return reportContentCache.get(path);
+      }
+      const response = await fetch(`/api/reports/content?path=${encodeURIComponent(path)}`);
+      const data = await parseApiResponse(response);
+      reportContentCache.set(path, data);
+      return data;
+    }
+
+    async function parseApiResponse(response) {
+      const text = await response.text();
+      let data = null;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch {
+        data = null;
+      }
+      if (!response.ok) {
+        throw new Error((data && data.detail) || text || "Request failed");
+      }
+      return data;
+    }
+
+    teamInput.addEventListener("change", syncComponents);
+    providerInput.addEventListener("change", syncTimeoutForProvider);
+    currentTabBtn.addEventListener("click", () => setActiveTab("current"));
+    historyTabBtn.addEventListener("click", () => setActiveTab("history"));
+    aboutTabBtn.addEventListener("click", () => setActiveTab("about"));
+    providerInput.value = "codex_cli";
+    syncTimeoutForProvider();
+
+    reports.addEventListener("click", (event) => {
+      const summary = event.target.closest(".history-entry summary");
+      if (!summary) return;
+      const entry = summary.parentElement;
+      if (!entry) return;
+
+      setTimeout(async () => {
+        if (!entry.open || entry.dataset.loaded === "true") return;
+        const reportContentNode = entry.querySelector("[data-report-content]");
+        const runLogsNode = entry.querySelector("[data-run-logs]");
+        const path = entry.dataset.path;
+        const runId = entry.dataset.runId;
+        try {
+          const report = await loadReportContent(path);
+          reportContentNode.innerHTML = markdownToHtml(report.content || "(empty report)");
+          const run = runIndex.find((item) => item.run_id === runId);
+          runLogsNode.innerHTML = run && run.commands && run.commands.length
+            ? run.commands.map((command) => renderCommandOutput(command)).join("")
+            : `<article class="command-output">No raw logs found for this run.</article>`;
+          entry.dataset.loaded = "true";
+        } catch (error) {
+          reportContentNode.innerHTML = `<p>${escapeHtml(error.message || error)}</p>`;
+          runLogsNode.innerHTML = `<article class="command-output">Unable to load raw logs.</article>`;
+        }
+      }, 0);
+    });
+
+    analyzeBtn.addEventListener("click", async () => {
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = "Analyzing...";
+      summaryOutput.innerHTML = `<p>Running selected team/component analysis...</p>`;
+      rawOutput.innerHTML = `<article class="command-output">Raw command output will appear here when the run completes.</article>`;
+      rawOutputSection.open = false;
+      try {
+        const response = await fetch("/api/runs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            team: teamInput.value,
+            component: componentInput.value,
+            analysis_provider: providerInput.value,
+            analysis_model: modelInput.value || null,
+            timeout_seconds: Number(timeoutInput.value || "10"),
+          }),
+        });
+        const data = await parseApiResponse(response);
+        renderRun(data);
+        await loadReports();
+      } catch (error) {
+        summaryOutput.innerHTML = `<p>${escapeHtml(error.message || error)}</p>`;
+        rawOutput.innerHTML = `<article class="command-output">No raw command output available because the run failed before completion.</article>`;
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "Analyze";
+      }
+    });
+
+    Promise.all([loadConfigs(), loadReports(), loadRuns()]).catch((error) => {
+      summaryOutput.innerHTML = `<p>${escapeHtml(error.message || error)}</p>`;
+    });
+  </script>
+</body>
+</html>

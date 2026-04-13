@@ -1,0 +1,72 @@
+Metadata-Version: 2.4
+Name: healbit
+Version: 0.1.0
+Summary: YAML-driven triage runner with a LangGraph agent loop, FastAPI APIs, and a browser UI.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.116.0
+Requires-Dist: langgraph>=0.4.8
+Requires-Dist: langchain-core>=0.3.0
+Requires-Dist: langchain-openai>=0.3.0
+Requires-Dist: pydantic>=2.8.0
+Requires-Dist: pyyaml>=6.0.2
+Requires-Dist: uvicorn>=0.35.0
+Provides-Extra: dev
+Requires-Dist: httpx>=0.28.0; extra == "dev"
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+
+# Healbit
+
+Healbit is a YAML-driven triage runner built around a LangGraph workflow. It executes configured shell commands, analyzes each command's output using prompt guidance, stores run logs in `triage-logs/`, and exposes both APIs and a browser UI through FastAPI.
+
+## Structure
+
+- `agent/`: LangGraph workflow, config loading, command execution, analysis, and log persistence.
+- `api/`: FastAPI app and HTTP endpoints.
+- `ui/`: Static single-page UI served by the API.
+- `config/`: Default `commands.yaml` and `prompts.yaml`.
+- `triage-logs/`: JSON logs for each run.
+
+## Config format
+
+`config/commands.yaml`
+
+```yaml
+commands:
+  - id: env_check
+    description: Capture Python and pip state
+    command: "python --version && pip --version"
+  - id: project_tree
+    description: List top-level project files
+    command: "find . -maxdepth 2 -type f | sort"
+```
+
+`config/prompts.yaml`
+
+```yaml
+prompts:
+  default:
+    system: "You are a triage analyst. Focus on concise, actionable findings."
+    guidance: "Summarize the command output, highlight failures, and suggest next steps."
+  by_command:
+    env_check:
+      guidance: "Confirm the runtime versions and note anything missing or unexpected."
+    project_tree:
+      guidance: "Point out missing app structure, empty folders, or suspicious gaps."
+```
+
+## Run locally
+
+1. Install dependencies: `pip install -e .`
+2. Set an LLM if you want model-based analysis: `export OPENAI_API_KEY=...`
+3. Start the server: `uvicorn api.main:app --reload`
+4. Open `http://127.0.0.1:8000`
+
+If `OPENAI_API_KEY` is not set, Healbit still runs and falls back to deterministic analysis based on exit codes and captured output.
+
+## Tests
+
+Install test dependencies and run:
+
+1. `pip install -e .[dev]`
+2. `pytest`

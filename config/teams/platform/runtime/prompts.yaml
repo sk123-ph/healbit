@@ -1,0 +1,16 @@
+prompts:
+  default:
+    system: "You are a concise software triage analyst."
+    objective: "Assess whether the local Healbit runtime is healthy enough to analyze components reliably."
+    component_context: "This runtime pack is meant to validate test health, dependency integrity, package versions, and the exposed API surface."
+    guidance: "Read the command output, identify notable findings, and prioritize concrete runtime issues that block trustworthy analysis."
+    report_instructions: "Call out failing tests, dependency conflicts, missing runtime packages, or suspicious API exposure. End with the single most useful next step."
+  by_command:
+    test_health:
+      guidance: "Summarize whether tests passed, and if not, focus on the first actionable failure."
+    dependency_integrity:
+      guidance: "Flag package conflicts, broken requirements, or environment warnings that may affect repeatability."
+    python_runtime:
+      guidance: "Confirm Python satisfies the project requirement and note any surprising package version combinations."
+    api_surface:
+      guidance: "Review the exposed endpoints and note missing core routes or unexpectedly public ones."

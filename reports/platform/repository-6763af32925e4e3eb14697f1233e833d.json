@@ -1,0 +1,48 @@
+{
+  "run_id": "6763af32925e4e3eb14697f1233e833d",
+  "created_at": "2026-04-13T20:35:32.319055+00:00",
+  "team": "platform",
+  "component": "repository",
+  "timeout_seconds": 300,
+  "requested_provider": "codex_cli",
+  "resolved_provider": "codex_cli",
+  "analysis_model": null,
+  "used_llm": true,
+  "summary": "Run analyzed successfully.",
+  "report_markdown": "# Healbit Findings\n## Summary\nThe repository is very small and unevenly covered. Core behavior appears split across `agent/` and `api/`, but configuration coverage is limited to one team (`platform`) and two components (`repository`, `runtime`), and test coverage is represented by a single end-to-end test file. The inventory also includes committed `__pycache__` artifacts, which is a repository hygiene issue and adds noise to source scans.\n\n## Critical Issues\n- Broad exception handling is present in runtime paths, including `api/main.py:48`, which can hide operational defects and reduce debuggability.\n- Team/component config coverage is sparse: only `platform/repository` and `platform/runtime` exist under `config/teams`, suggesting missing coverage for other teams or components.\n- Test coverage appears thin, with only `tests/test_e2e.py` present and no visible unit or component-level test structure.\n- Repository snapshots include checked-in `__pycache__` files under both `agent/`, `api/`, and `tests/`, which indicates poor source hygiene and can obscure meaningful diffs.\n\n## Details\n### `repository_snapshot`\nEvidence indicates a minimal project layout:\n> `agent/analyzers.py`  \n> `agent/config.py`  \n> `agent/graph.py`  \n> `api/main.py`  \n> `tests/test_e2e.py`\n\nNotable absences from the inventory:\n> No additional test modules beyond `tests/test_e2e.py`  \n> No separate docs, scripts, migrations, schemas, or lint/type-check config surfaced in the scanned paths\n\nRepository hygiene concern:\n> `agent/__pycache__/...`  \n> `api/__pycache__/...`  \n> `tests/__pycache__/...`\n\n### `config_layout`\nConfig coverage is narrow:\n> `config/teams/platform/repository/commands.yaml`  \n> `config/teams/platform/repository/prompts.yaml`  \n> `config/teams/platform/runtime/commands.yaml`  \n> `config/teams/platform/runtime/prompts.yaml`\n\nThis suggests team/component configuration is only defined for one team and two components, which is thin for a repository intended to support broader run coverage.\n\n### `risk_scan`\nBroad exception handling found in the API:\n> `api/main.py:48:    except Exception as exc:`\n\nAnother broad catch exists in analyzer import/setup code:\n> `agent/analyzers.py:12:except Exception:  # pragma: no cover - dependency can be absent at runtime`\n\nOther scan hits in config are descriptive text for the scan itself, not implementation risks:\n> `config/teams/platform/repository/prompts.yaml:14: guidance: \"Focus on TODOs, placeholders, and broad exception handling that could hide real failures.\"`\n\n## Next Step\nTighten repository coverage first: remove committed cache artifacts, then add basic unit-level test structure and explicit config coverage expectations so missing components and hidden failures become visible early.",
+  "commands": [
+    {
+      "id": "repository_snapshot",
+      "description": "Inventory the main source, config, and test files that shape Healbit behavior",
+      "command": "rg --files agent api config tests | sort",
+      "guidance": "Summarize the effective source layout and call out missing or unexpectedly absent project areas.",
+      "exit_code": 0,
+      "stdout": "agent/__init__.py\nagent/__pycache__/__init__.cpython-311.pyc\nagent/__pycache__/analyzers.cpython-311.pyc\nagent/__pycache__/config.cpython-311.pyc\nagent/__pycache__/config_registry.cpython-311.pyc\nagent/__pycache__/graph.cpython-311.pyc\nagent/__pycache__/logging_utils.cpython-311.pyc\nagent/__pycache__/models.cpython-311.pyc\nagent/__pycache__/reporting.cpython-311.pyc\nagent/analyzers.py\nagent/config.py\nagent/config_registry.py\nagent/graph.py\nagent/logging_utils.py\nagent/models.py\nagent/reporting.py\napi/__init__.py\napi/__pycache__/__init__.cpython-311.pyc\napi/__pycache__/main.cpython-311.pyc\napi/main.py\nconfig/commands.yaml\nconfig/demo_commands.yaml\nconfig/demo_prompts.yaml\nconfig/prompts.yaml\nconfig/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\ntests/__pycache__/test_e2e.cpython-311-pytest-9.0.2.pyc\ntests/__pycache__/test_e2e.cpython-311.pyc\ntests/test_e2e.py\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    },
+    {
+      "id": "config_layout",
+      "description": "Inspect team and component configuration files used by Healbit runs",
+      "command": "find config/teams -maxdepth 3 -type f | sort",
+      "guidance": "Verify that team/component configs exist where expected and call out thin or missing coverage.",
+      "exit_code": 0,
+      "stdout": "config/teams/platform/repository/commands.yaml\nconfig/teams/platform/repository/prompts.yaml\nconfig/teams/platform/runtime/commands.yaml\nconfig/teams/platform/runtime/prompts.yaml\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    },
+    {
+      "id": "risk_scan",
+      "description": "Scan the codebase for TODOs, broad exception handlers, and placeholder markers",
+      "command": "rg -n \"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\" agent api tests config || printf 'No obvious risk markers found.\\n'",
+      "guidance": "Focus on TODOs, placeholders, and broad exception handling that could hide real failures.",
+      "exit_code": 0,
+      "stdout": "api/main.py:48:    except Exception as exc:\nconfig/teams/platform/repository/prompts.yaml:14:      guidance: \"Focus on TODOs, placeholders, and broad exception handling that could hide real failures.\"\nconfig/teams/platform/repository/commands.yaml:9:    description: Scan the codebase for TODOs, broad exception handlers, and placeholder markers\nconfig/teams/platform/repository/commands.yaml:10:    command: \"rg -n \\\"TODO|FIXME|HACK|XXX|except Exception|NotImplementedError|pass$\\\" agent api tests config || printf 'No obvious risk markers found.\\\\n'\"\nagent/analyzers.py:12:except Exception:  # pragma: no cover - dependency can be absent at runtime\n",
+      "stderr": "",
+      "analysis": "",
+      "status": "succeeded"
+    }
+  ]
+}
